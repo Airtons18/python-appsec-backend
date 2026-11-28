@@ -30,11 +30,14 @@ python-appsec-backend/
     ├── Dia4_Modulos_Prompt_Injection/
     │   ├── validador_seguranca.py
     │   └── DIA4_principal.py
-    └── Dia5_Bloqueio_Conta/
-        ├── Dia5_poo.py
-        ├── audotira_admin_airton.json
-        ├── audotira_airton_jr.json
-        └── audotira_airton_root.json
+    ├── Dia5_Bloqueio_Conta/
+    │   ├── Dia5_poo.py
+    │   ├── audotira_admin_airton.json
+    │   ├── audotira_airton_jr.json
+    │   └── audotira_airton_root.json
+    └── Dia6_Firewall_POO/
+        ├── DIA6_waf.py
+        └── trafego_noite.log
 ```
 
 ---
@@ -62,6 +65,10 @@ python-appsec-backend/
 #### 5. POO: Cofre de Autenticação, MFA, RBAC e *Privilege Escalation* (`Dia5_Bloqueio_Conta`)
 * **Contexto (OWASP A01 & A07 / IAM):** Gestão de estado de contas de usuário e administradores com bloqueio automático após 3 falhas (*Account Lockout*), recuperação via Token MFA e prevenção de Escalada de Privilégio.
 * **Implementação (`Dia5_poo.py`):** Superclasse `ContaUsuario` e subclasse `ContaAdmin(ContaUsuario)` com herança via `super().__init__()`, trilha de auditoria interna (`self.historico_logs`), validação de política de senha forte (`len >= 8` e inédita), restrição de comandos críticos a administradores `nivel_acesso >= 5`, classificação dinâmica de risco e exportação individual em JSON.
+
+#### 6. POO: Web Application Firewall (`FirewallWAF`), *Auto-Ban* e *Whitelist* (`Dia6_Firewall_POO`)
+* **Contexto (OWASP A03 & A05 / WAF & IPS):** Prevenção ativa de intrusão inspecionando rotas HTTP contra *SQL Injection*, *XSS*, *Path Traversal* e varredura de arquivos sensíveis, com banimento automático de atacantes reincidentes e lista de exceção (*Whitelist*) para IPs internos confiáveis.
+* **Implementação (`DIA6_waf.py`):** Classe `FirewallWAF` com gerenciamento de estado composto, priorização de *Whitelist*, *Auto-Ban* na 2ª tentativa suspeita, desbanimento manual (`desbanir_ip`), motor dinâmico de assinaturas com `any()` e ingestão direta de arquivos de log (`trafego_noite.log`).
 
 
 

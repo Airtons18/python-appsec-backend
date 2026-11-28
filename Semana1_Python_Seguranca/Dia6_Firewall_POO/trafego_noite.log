@@ -1,0 +1,10 @@
+192.168.0.1 | /admin/config
+10.0.0.50 | /home
+10.0.0.50 | /produtos
+45.33.32.10 | /.env
+LINHA_QUEBRADA_SEM_SEPARADOR
+45.33.32.10 | /admin
+45.33.32.10 | /home
+177.55.44.11 | /busca?q=<script>alert(1)</script>
+177.55.44.11 | /login?user=select
+177.55.44.11 | /contato
