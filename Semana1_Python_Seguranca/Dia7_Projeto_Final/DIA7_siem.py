@@ -104,12 +104,12 @@ class CentralSIEM:
             if self.contagem_por_ip[dados] >= 2:
                 ips_para_bloqueio.append(dados)
 
-        print(f'Foram encontrados {len(apenas_criticos)} IPs: {ips_para_bloqueio}')
-        Ul = {
+        print(f'Foram encontrados {len(apenas_criticos)} incidentes críticos! IPs para bloqueio: {ips_para_bloqueio}')
+        lista_alertas = {
             'apenas_critico': apenas_criticos,
             'ips_para_bloqueio': ips_para_bloqueio
         }
-        return Ul
+        return lista_alertas
 
 start = CentralSIEM()
 start.analisar_arquivo_log('logs_dia7.log')
