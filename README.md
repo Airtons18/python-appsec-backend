@@ -35,9 +35,13 @@ python-appsec-backend/
     │   ├── audotira_admin_airton.json
     │   ├── audotira_airton_jr.json
     │   └── audotira_airton_root.json
-    └── Dia6_Firewall_POO/
-        ├── DIA6_waf.py
-        └── trafego_noite.log
+    ├── Dia6_Firewall_POO/
+    │   ├── DIA6_waf.py
+    │   └── trafego_noite.log
+    └── Dia7_Projeto_Final/
+        ├── DIA7_siem.py
+        ├── logs_dia7.log
+        └── relatorio_final_siem.json
 ```
 
 ---
@@ -69,6 +73,10 @@ python-appsec-backend/
 #### 6. POO: Web Application Firewall (`FirewallWAF`), *Auto-Ban* e *Whitelist* (`Dia6_Firewall_POO`)
 * **Contexto (OWASP A03 & A05 / WAF & IPS):** Prevenção ativa de intrusão inspecionando rotas HTTP contra *SQL Injection*, *XSS*, *Path Traversal* e varredura de arquivos sensíveis, com banimento automático de atacantes reincidentes e lista de exceção (*Whitelist*) para IPs internos confiáveis.
 * **Implementação (`DIA6_waf.py`):** Classe `FirewallWAF` com gerenciamento de estado composto, priorização de *Whitelist*, *Auto-Ban* na 2ª tentativa suspeita, desbanimento manual (`desbanir_ip`), motor dinâmico de assinaturas com `any()` e ingestão direta de arquivos de log (`trafego_noite.log`).
+
+#### 7. Projeto Final da Semana 1: Central SIEM Orientada a Objetos (`Dia7_Projeto_Final`)
+* **Contexto (SOC Triage Pipeline):** Pipeline completo de ingestão, enriquecimento, classificação de severidade e triagem de emergência de incidentes.
+* **Implementação (`DIA7_siem.py`):** Composição entre duas classes (`CentralSIEM` instanciando objetos `IncidenteSeguranca`), classificação multicritério (`CRITICO`, `MEDIO`, `BAIXO`), método `filtrar_alertas_criticos()` para resposta rápida e exportação consolidada em `relatorio_final_siem.json`.
 
 
 

@@ -1,0 +1,47 @@
+{
+    "total_linhas_validas": 8,
+    "linhas_corrompidas": 1,
+    "total_incidentes_suspeitos": 5,
+    "contagem_por_ip": {
+        "45.33.32.156": 2,
+        "185.220.101.5": 2,
+        "192.168.1.200": 1
+    },
+    "incidentes": [
+        {
+            "data_hora": "2026-11-20 03:11:00",
+            "ip": "45.33.32.156",
+            "rota": "/wp-admin",
+            "status_http": 403,
+            "nivel_severidade": "CRITICO"
+        },
+        {
+            "data_hora": "2026-11-20 03:13:20",
+            "ip": "185.220.101.5",
+            "rota": "/db_backup.sql",
+            "status_http": 403,
+            "nivel_severidade": "CRITICO"
+        },
+        {
+            "data_hora": "2026-11-20 03:14:02",
+            "ip": "45.33.32.156",
+            "rota": "/.env",
+            "status_http": 403,
+            "nivel_severidade": "CRITICO"
+        },
+        {
+            "data_hora": "2026-11-20 03:15:10",
+            "ip": "192.168.1.200",
+            "rota": "/contato",
+            "status_http": 404,
+            "nivel_severidade": "MEDIO"
+        },
+        {
+            "data_hora": "2026-11-20 03:16:33",
+            "ip": "185.220.101.5",
+            "rota": "/config.php",
+            "status_http": 404,
+            "nivel_severidade": "MEDIO"
+        }
+    ]
+}
