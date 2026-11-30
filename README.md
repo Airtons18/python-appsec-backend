@@ -15,33 +15,37 @@ Construir, módulo a módulo, ferramentas reais de **Monitoramento de Segurança
 ```text
 python-appsec-backend/
 ├── README.md
-└── Semana1_Python_Seguranca/
-    ├── Dia1_Forca_Bruta/
-    │   └── DIA1.py
-    ├── Dia2_Firewall_e_Lentidao/
-    │   ├── DIA2_port_scan.py
-    │   └── DIA2_lentidao_logs_sujos.py
-    ├── Dia3_Auditoria_Logs_JSON/
-    │   ├── acessos_servidor.log
-    │   ├── DIA3_arquivos_txt.py
-    │   ├── DIA3_exportar_json.py
-    │   ├── relatorio_ataques.txt
-    │   └── alertas_seguranca.json
-    ├── Dia4_Modulos_Prompt_Injection/
-    │   ├── validador_seguranca.py
-    │   └── DIA4_principal.py
-    ├── Dia5_Bloqueio_Conta/
-    │   ├── Dia5_poo.py
-    │   ├── audotira_admin_airton.json
-    │   ├── audotira_airton_jr.json
-    │   └── audotira_airton_root.json
-    ├── Dia6_Firewall_POO/
-    │   ├── DIA6_waf.py
-    │   └── trafego_noite.log
-    └── Dia7_Projeto_Final/
-        ├── DIA7_siem.py
-        ├── logs_dia7.log
-        └── relatorio_final_siem.json
+├── Semana1_Python_Seguranca/
+│   ├── Dia1_Forca_Bruta/
+│   │   └── DIA1.py
+│   ├── Dia2_Firewall_e_Lentidao/
+│   │   ├── DIA2_port_scan.py
+│   │   └── DIA2_lentidao_logs_sujos.py
+│   ├── Dia3_Auditoria_Logs_JSON/
+│   │   ├── acessos_servidor.log
+│   │   ├── DIA3_arquivos_txt.py
+│   │   ├── DIA3_exportar_json.py
+│   │   ├── relatorio_ataques.txt
+│   │   └── alertas_seguranca.json
+│   ├── Dia4_Modulos_Prompt_Injection/
+│   │   ├── validador_seguranca.py
+│   │   └── DIA4_principal.py
+│   ├── Dia5_Bloqueio_Conta/
+│   │   ├── Dia5_poo.py
+│   │   ├── audotira_admin_airton.json
+│   │   ├── audotira_airton_jr.json
+│   │   └── audotira_airton_root.json
+│   ├── Dia6_Firewall_POO/
+│   │   ├── DIA6_waf.py
+│   │   └── trafego_noite.log
+│   └── Dia7_Projeto_Final/
+│       ├── DIA7_siem.py
+│       ├── logs_dia7.log
+│       └── relatorio_final_siem.json
+└── Semana2_Banco_Dados_SQL/
+    └── Dia8_Tabela_Logs/
+        ├── DIA8_sql.py
+        └── siem_seguranca.db
 ```
 
 ---
@@ -77,6 +81,14 @@ python-appsec-backend/
 #### 7. Projeto Final da Semana 1: Central SIEM Orientada a Objetos (`Dia7_Projeto_Final`)
 * **Contexto (SOC Triage Pipeline):** Pipeline completo de ingestão, enriquecimento, classificação de severidade e triagem de emergência de incidentes.
 * **Implementação (`DIA7_siem.py`):** Composição entre duas classes (`CentralSIEM` instanciando objetos `IncidenteSeguranca`), classificação multicritério (`CRITICO`, `MEDIO`, `BAIXO`), método `filtrar_alertas_criticos()` para resposta rápida e exportação consolidada em `relatorio_final_siem.json`.
+
+---
+
+### 🔹 Semana 2 — Banco de Dados Relacional (SQL) & Persistência Segura no Back-end
+
+#### 8. Modelagem SQL, CRUD Completo e Prevenção de *SQL Injection* (`Dia8_Tabela_Logs`)
+* **Contexto (OWASP A03 / Persistência SIEM):** Substituição de estruturas em memória por banco de dados SQLite persistente (`siem_seguranca.db`), garantindo que payloads de ataque contendo aspas e comandos SQL (`"/login?user=admin' OR '1'='1"`) sejam armazenados sem causar *Second-Order SQL Injection*.
+* **Implementação (`DIA8_sql.py`):** Classe `BancoSIEM` encapsulando conexão e cursor, criação automática da tabela `incidentes` (`PRIMARY KEY AUTOINCREMENT`), inserção e busca por IP parametrizadas com `?`, escalonamento de severidade com `UPDATE ... SET` e expurgo de tráfego limpo com `DELETE FROM`.
 
 
 
