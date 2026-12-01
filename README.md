@@ -43,8 +43,12 @@ python-appsec-backend/
 │       ├── logs_dia7.log
 │       └── relatorio_final_siem.json
 └── Semana2_Banco_Dados_SQL/
-    └── Dia8_Tabela_Logs/
-        ├── DIA8_sql.py
+    ├── Dia8_Tabela_Logs/
+    │   ├── DIA8_sql.py
+    │   └── siem_seguranca.db
+    └── Dia9_Agregacao_SQL/
+        ├── DIA9_analytics_sql.py
+        ├── novos_ataques_dia9.log
         └── siem_seguranca.db
 ```
 
@@ -89,6 +93,10 @@ python-appsec-backend/
 #### 8. Modelagem SQL, CRUD Completo e Prevenção de *SQL Injection* (`Dia8_Tabela_Logs`)
 * **Contexto (OWASP A03 / Persistência SIEM):** Substituição de estruturas em memória por banco de dados SQLite persistente (`siem_seguranca.db`), garantindo que payloads de ataque contendo aspas e comandos SQL (`"/login?user=admin' OR '1'='1"`) sejam armazenados sem causar *Second-Order SQL Injection*.
 * **Implementação (`DIA8_sql.py`):** Classe `BancoSIEM` encapsulando conexão e cursor, criação automática da tabela `incidentes` (`PRIMARY KEY AUTOINCREMENT`), inserção e busca por IP parametrizadas com `?`, escalonamento de severidade com `UPDATE ... SET` e expurgo de tráfego limpo com `DELETE FROM`.
+
+#### 9. Inteligência Analítica em SQL (`GROUP BY`, `HAVING`, `LIKE`) e Pipeline `.log` -> SQL (`Dia9_Agregacao_SQL`)
+* **Contexto (Threat Hunting & SOC Analytics):** Delegação de agregações, rankings e filtragens complexas de incidentes diretamente ao motor de banco de dados SQL e ingestão automatizada de arquivos de log para tabelas relacionais.
+* **Implementação (`DIA9_analytics_sql.py`):** Consultas analíticas com `COUNT(*) as total`, `GROUP BY`, `ORDER BY total DESC`, filtro pós-agregação com `HAVING total >= ?`, busca parametrizada por padrão de rota com `LIKE ?` (`%termo%`) e método `importar_log_para_banco()` tolerante a linhas corrompidas.
 
 
 
