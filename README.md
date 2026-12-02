@@ -46,10 +46,13 @@ python-appsec-backend/
     ├── Dia8_Tabela_Logs/
     │   ├── DIA8_sql.py
     │   └── siem_seguranca.db
-    └── Dia9_Agregacao_SQL/
-        ├── DIA9_analytics_sql.py
-        ├── novos_ataques_dia9.log
-        └── siem_seguranca.db
+    ├── Dia9_Agregacao_SQL/
+    │   ├── DIA9_analytics_sql.py
+    │   ├── novos_ataques_dia9.log
+    │   └── siem_seguranca.db
+    └── Dia10_Join_Tabelas/
+        ├── DIA10_join_sql.py
+        └── soc_relacional.db
 ```
 
 ---
@@ -97,6 +100,10 @@ python-appsec-backend/
 #### 9. Inteligência Analítica em SQL (`GROUP BY`, `HAVING`, `LIKE`) e Pipeline `.log` -> SQL (`Dia9_Agregacao_SQL`)
 * **Contexto (Threat Hunting & SOC Analytics):** Delegação de agregações, rankings e filtragens complexas de incidentes diretamente ao motor de banco de dados SQL e ingestão automatizada de arquivos de log para tabelas relacionais.
 * **Implementação (`DIA9_analytics_sql.py`):** Consultas analíticas com `COUNT(*) as total`, `GROUP BY`, `ORDER BY total DESC`, filtro pós-agregação com `HAVING total >= ?`, busca parametrizada por padrão de rota com `LIKE ?` (`%termo%`) e método `importar_log_para_banco()` tolerante a linhas corrompidas.
+
+#### 10. Modelagem Relacional Multi-Tabela e Cruzamento com `INNER JOIN` (`Dia10_Join_Tabelas`)
+* **Contexto (SOC Asset Management / CMDB):** Relacionamento 1:N entre a tabela de ativos corporativos (`servidores`) e a tabela de incidentes (`alertas`), permitindo auditar ataques por servidor sem redundância de dados.
+* **Implementação (`DIA10_join_sql.py`):** Classe `BancoSOC` gerenciando múltiplas tabelas relacionais e executando cruzamentos com `INNER JOIN alertas ON alertas.id_servidor = servidores.id` combinados com filtros parametrizados (`WHERE`) e agregações (`COUNT(*) ... GROUP BY servidores.nome_servidor`).
 
 
 
