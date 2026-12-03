@@ -50,9 +50,11 @@ python-appsec-backend/
     │   ├── DIA9_analytics_sql.py
     │   ├── novos_ataques_dia9.log
     │   └── siem_seguranca.db
-    └── Dia10_Join_Tabelas/
-        ├── DIA10_join_sql.py
-        └── soc_relacional.db
+    ├── Dia10_Join_Tabelas/
+    │   ├── DIA10_join_sql.py
+    │   └── soc_relacional.db
+    └── Dia11_Left_Join_IAM/
+        └── DIA11_iam_join.py
 ```
 
 ---
@@ -104,6 +106,10 @@ python-appsec-backend/
 #### 10. Modelagem Relacional Multi-Tabela e Cruzamento com `INNER JOIN` (`Dia10_Join_Tabelas`)
 * **Contexto (SOC Asset Management / CMDB):** Relacionamento 1:N entre a tabela de ativos corporativos (`servidores`) e a tabela de incidentes (`alertas`), permitindo auditar ataques por servidor sem redundância de dados.
 * **Implementação (`DIA10_join_sql.py`):** Classe `BancoSOC` gerenciando múltiplas tabelas relacionais e executando cruzamentos com `INNER JOIN alertas ON alertas.id_servidor = servidores.id` combinados com filtros parametrizados (`WHERE`) e agregações (`COUNT(*) ... GROUP BY servidores.nome_servidor`).
+
+#### 11. Auditoria IAM, Detecção de Contas Fantasmas (`LEFT JOIN`) e Revogação de Acesso (`Dia11_Left_Join_IAM`)
+* **Contexto (OWASP A01 & A07 / Access Review):** Identificação de contas órfãs/inativas (usuários cadastrados sem nenhum histórico na tabela de logs de acesso) e auditoria de falhas de login por departamento.
+* **Implementação (`DIA11_iam_join.py`):** Classe `AuditoriaIAM` combinando `INNER JOIN` (correlação de falhas e filtro parametrizado por departamento), `LEFT JOIN ... WHERE logs_acesso.id IS NULL` (detecção de contas fantasmas) e `DELETE FROM` (revogação automatizada de credenciais inativas).
 
 
 
