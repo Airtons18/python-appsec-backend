@@ -53,8 +53,11 @@ python-appsec-backend/
     ├── Dia10_Join_Tabelas/
     │   ├── DIA10_join_sql.py
     │   └── soc_relacional.db
-    └── Dia11_Left_Join_IAM/
-        └── DIA11_iam_join.py
+    ├── Dia11_Left_Join_IAM/
+    │   └── DIA11_iam_join.py
+    └── Dia12_Hash_e_Integridade_SQL/
+        ├── DIA12_cofre_hash_sql.py
+        └── iam_seguranca.db
 ```
 
 ---
@@ -110,6 +113,10 @@ python-appsec-backend/
 #### 11. Auditoria IAM, Detecção de Contas Fantasmas (`LEFT JOIN`) e Revogação de Acesso (`Dia11_Left_Join_IAM`)
 * **Contexto (OWASP A01 & A07 / Access Review):** Identificação de contas órfãs/inativas (usuários cadastrados sem nenhum histórico na tabela de logs de acesso) e auditoria de falhas de login por departamento.
 * **Implementação (`DIA11_iam_join.py`):** Classe `AuditoriaIAM` combinando `INNER JOIN` (correlação de falhas e filtro parametrizado por departamento), `LEFT JOIN ... WHERE logs_acesso.id IS NULL` (detecção de contas fantasmas) e `DELETE FROM` (revogação automatizada de credenciais inativas).
+
+#### 12. Cofre de Credenciais SQL com Hash SHA-256 (`hashlib`) e Integridade `UNIQUE` (`Dia12_Hash_e_Integridade_SQL`)
+* **Contexto (OWASP A02 & A07 - Cryptographic & Authentication Failures):** Armazenamento seguro de credenciais utilizando hashing irreversível SHA-256, prevenção de duplicidade de contas via constraint `UNIQUE` e fluxo de alteração de senha com reautenticação obrigatória.
+* **Implementação (`DIA12_cofre_hash_sql.py`):** Classe `CofreCredenciaisSQL` integrando `sqlite3` e `hashlib.sha256()`, captura de violação de integridade com `try/except`, autenticação via `.fetchone()` e atualização parametrizada de hash (`UPDATE`).
 
 
 
