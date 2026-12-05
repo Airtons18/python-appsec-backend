@@ -55,9 +55,12 @@ python-appsec-backend/
     │   └── soc_relacional.db
     ├── Dia11_Left_Join_IAM/
     │   └── DIA11_iam_join.py
-    └── Dia12_Hash_e_Integridade_SQL/
-        ├── DIA12_cofre_hash_sql.py
-        └── iam_seguranca.db
+    ├── Dia12_Hash_e_Integridade_SQL/
+    │   ├── DIA12_cofre_hash_sql.py
+    │   └── iam_seguranca.db
+    └── Dia13_Lockout_SQL/
+        ├── DIA13_lockout_sql.py
+        └── cofre_lockout.db
 ```
 
 ---
@@ -117,6 +120,10 @@ python-appsec-backend/
 #### 12. Cofre de Credenciais SQL com Hash SHA-256 (`hashlib`) e Integridade `UNIQUE` (`Dia12_Hash_e_Integridade_SQL`)
 * **Contexto (OWASP A02 & A07 - Cryptographic & Authentication Failures):** Armazenamento seguro de credenciais utilizando hashing irreversível SHA-256, prevenção de duplicidade de contas via constraint `UNIQUE` e fluxo de alteração de senha com reautenticação obrigatória.
 * **Implementação (`DIA12_cofre_hash_sql.py`):** Classe `CofreCredenciaisSQL` integrando `sqlite3` e `hashlib.sha256()`, captura de violação de integridade com `try/except`, autenticação via `.fetchone()` e atualização parametrizada de hash (`UPDATE`).
+
+#### 13. *Account Lockout* Persistente em SQL e Desbloqueio Administrativo (`Dia13_Lockout_SQL`)
+* **Contexto (OWASP A07 - Brute Force Mitigation):** Persistência transacional de contadores de falha de login e estado de bloqueio em banco de dados SQL, evitando perda de estado em reinicializações de serviço.
+* **Implementação (`DIA13_lockout_sql.py`):** Classe `CofreLockoutSQL` gerenciando `tentativas_falhas` e flag `bloqueado` (`0`/`1`) via consultas e atualizações parametrizadas, bloqueio automático na 3ª falha, auditoria de contas bloqueadas e reset administrativo multi-coluna (`SET bloqueado = 0, tentativas_falhas = 0`).
 
 
 
