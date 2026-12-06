@@ -1,0 +1,35 @@
+{
+    "Lista de Vulnerabilidades Abertas": [
+        [
+            "API_Pagamentos_Pix",
+            "Falha de Criptografia TLS"
+        ],
+        [
+            "Portal_Web_Clientes",
+            "XSS Refletido na Busca"
+        ],
+        [
+            "API_Pagamentos_Pix",
+            "Senha Padrao Admin"
+        ],
+        [
+            "Portal_Web_Clientes",
+            "Exposicao de Arquivo .env"
+        ]
+    ],
+    "Lista de Vulnerabilidades Criticas por app": [
+        [
+            "API_Pagamentos_Pix",
+            2
+        ],
+        [
+            "Portal_Web_Clientes",
+            1
+        ]
+    ],
+    "Lista de APPs sem Vulnerabilidades": [
+        [
+            "Microsoft_Auth_IAM"
+        ]
+    ]
+}

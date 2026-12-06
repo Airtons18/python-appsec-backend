@@ -58,9 +58,14 @@ python-appsec-backend/
     ├── Dia12_Hash_e_Integridade_SQL/
     │   ├── DIA12_cofre_hash_sql.py
     │   └── iam_seguranca.db
-    └── Dia13_Lockout_SQL/
-        ├── DIA13_lockout_sql.py
-        └── cofre_lockout.db
+    ├── Dia13_Lockout_SQL/
+    │   ├── DIA13_lockout_sql.py
+    │   └── cofre_lockout.db
+    └── Dia14_Projeto_Final_SQL/
+        ├── DIA14_gestao_vulnerabilidades.py
+        ├── scan_vulnerabilidades.log
+        ├── devsecops_vulns.db
+        └── dashboard_devsecops.json
 ```
 
 ---
@@ -124,6 +129,10 @@ python-appsec-backend/
 #### 13. *Account Lockout* Persistente em SQL e Desbloqueio Administrativo (`Dia13_Lockout_SQL`)
 * **Contexto (OWASP A07 - Brute Force Mitigation):** Persistência transacional de contadores de falha de login e estado de bloqueio em banco de dados SQL, evitando perda de estado em reinicializações de serviço.
 * **Implementação (`DIA13_lockout_sql.py`):** Classe `CofreLockoutSQL` gerenciando `tentativas_falhas` e flag `bloqueado` (`0`/`1`) via consultas e atualizações parametrizadas, bloqueio automático na 3ª falha, auditoria de contas bloqueadas e reset administrativo multi-coluna (`SET bloqueado = 0, tentativas_falhas = 0`).
+
+#### 14. Projeto Final (Semana 2) — Plataforma DevSecOps de Gestão de Vulnerabilidades (`Dia14_Projeto_Final_SQL`)
+* **Contexto (DevSecOps / Vulnerability Management & ASPM):** Pipeline completo que ingere relatórios brutos de scanners de segurança (`.log`), armazena falhas associadas ao inventário de aplicações em banco SQL relacional, gerencia o ciclo de vida de mitigação (`ABERTA` -> `CORRIGIDA`) e exporta métricas consolidadas em JSON.
+* **Implementação (`DIA14_gestao_vulnerabilidades.py`):** Classe `GestorVulnerabilidadesSQL` integrando tabelas relacionadas com `FOREIGN KEY ... ON DELETE CASCADE`, parser tolerante a falhas de log, atualização de status via `UPDATE`, consultas analíticas com `INNER JOIN`, `GROUP BY` e `LEFT JOIN ... WHERE IS NULL` (detecção de aplicações blindadas) e serialização do painel executivo `dashboard_devsecops.json`.
 
 
 

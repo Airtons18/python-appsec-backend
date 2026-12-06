@@ -1,0 +1,6 @@
+1 | SQL Injection no Login | CRITICA | ABERTA
+1 | Falha de Criptografia TLS | ALTA | ABERTA
+LINHA_CORROMPIDA_ERRO_SCANNER
+2 | XSS Refletido na Busca | MEDIA | ABERTA
+1 | Senha Padrao Admin | CRITICA | ABERTA
+2 | Exposicao de Arquivo .env | CRITICA | ABERTA
