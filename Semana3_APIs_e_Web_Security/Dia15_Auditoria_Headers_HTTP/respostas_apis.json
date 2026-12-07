@@ -1,0 +1,41 @@
+[
+    {
+        "url_alvo": "https://api.pagamentos.empresa.com/v1/pix",
+        "status_code": 200,
+        "headers": {
+            "Content-Type": "application/json",
+            "Strict-Transport-Security": "max-age=31536000",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Server": "cloudflare"
+        }
+    },
+    {
+        "url_alvo": "https://portal.antigo.empresa.com/login",
+        "status_code": 200,
+        "headers": {
+            "Content-Type": "text/html",
+            "Server": "Apache/2.4.41 (Ubuntu)"
+        }
+    },
+    {
+        "url_alvo": "https://homologacao.empresa.com/admin",
+        "status_code": 500,
+        "headers": {
+            "Content-Type": "application/json",
+            "X-Content-Type-Options": "nosniff",
+            "Server": "nginx/1.18.0"
+        }
+    },
+    {
+        "url_alvo": "https://auth.iam.empresa.com/token",
+        "status_code": 200,
+        "headers": {
+            "Content-Type": "application/json",
+            "Strict-Transport-Security": "max-age=63072000",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "SAMEORIGIN",
+            "Server": "AuthGuard"
+        }
+    }
+]

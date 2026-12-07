@@ -1,0 +1,6 @@
+# Segredos locais (NUNCA subir para o GitHub!)
+.env
+
+# Cache compilado do Python
+__pycache__/
+*.pyc

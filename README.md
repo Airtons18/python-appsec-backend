@@ -42,30 +42,35 @@ python-appsec-backend/
 │       ├── DIA7_siem.py
 │       ├── logs_dia7.log
 │       └── relatorio_final_siem.json
-└── Semana2_Banco_Dados_SQL/
-    ├── Dia8_Tabela_Logs/
-    │   ├── DIA8_sql.py
-    │   └── siem_seguranca.db
-    ├── Dia9_Agregacao_SQL/
-    │   ├── DIA9_analytics_sql.py
-    │   ├── novos_ataques_dia9.log
-    │   └── siem_seguranca.db
-    ├── Dia10_Join_Tabelas/
-    │   ├── DIA10_join_sql.py
-    │   └── soc_relacional.db
-    ├── Dia11_Left_Join_IAM/
-    │   └── DIA11_iam_join.py
-    ├── Dia12_Hash_e_Integridade_SQL/
-    │   ├── DIA12_cofre_hash_sql.py
-    │   └── iam_seguranca.db
-    ├── Dia13_Lockout_SQL/
-    │   ├── DIA13_lockout_sql.py
-    │   └── cofre_lockout.db
-    └── Dia14_Projeto_Final_SQL/
-        ├── DIA14_gestao_vulnerabilidades.py
-        ├── scan_vulnerabilidades.log
-        ├── devsecops_vulns.db
-        └── dashboard_devsecops.json
+├── Semana2_Banco_Dados_SQL/
+│   ├── Dia8_Tabela_Logs/
+│   │   ├── DIA8_sql.py
+│   │   └── siem_seguranca.db
+│   ├── Dia9_Agregacao_SQL/
+│   │   ├── DIA9_analytics_sql.py
+│   │   ├── novos_ataques_dia9.log
+│   │   └── siem_seguranca.db
+│   ├── Dia10_Join_Tabelas/
+│   │   ├── DIA10_join_sql.py
+│   │   └── soc_relacional.db
+│   ├── Dia11_Left_Join_IAM/
+│   │   └── DIA11_iam_join.py
+│   ├── Dia12_Hash_e_Integridade_SQL/
+│   │   ├── DIA12_cofre_hash_sql.py
+│   │   └── iam_seguranca.db
+│   ├── Dia13_Lockout_SQL/
+│   │   ├── DIA13_lockout_sql.py
+│   │   └── cofre_lockout.db
+│   └── Dia14_Projeto_Final_SQL/
+│       ├── DIA14_gestao_vulnerabilidades.py
+│       ├── scan_vulnerabilidades.log
+│       ├── devsecops_vulns.db
+│       └── dashboard_devsecops.json
+└── Semana3_APIs_e_Web_Security/
+    └── Dia15_Auditoria_Headers_HTTP/
+        ├── DIA15_auditor_http.py
+        ├── respostas_apis.json
+        └── auditoria_http.db
 ```
 
 ---
@@ -133,6 +138,14 @@ python-appsec-backend/
 #### 14. Projeto Final (Semana 2) — Plataforma DevSecOps de Gestão de Vulnerabilidades (`Dia14_Projeto_Final_SQL`)
 * **Contexto (DevSecOps / Vulnerability Management & ASPM):** Pipeline completo que ingere relatórios brutos de scanners de segurança (`.log`), armazena falhas associadas ao inventário de aplicações em banco SQL relacional, gerencia o ciclo de vida de mitigação (`ABERTA` -> `CORRIGIDA`) e exporta métricas consolidadas em JSON.
 * **Implementação (`DIA14_gestao_vulnerabilidades.py`):** Classe `GestorVulnerabilidadesSQL` integrando tabelas relacionadas com `FOREIGN KEY ... ON DELETE CASCADE`, parser tolerante a falhas de log, atualização de status via `UPDATE`, consultas analíticas com `INNER JOIN`, `GROUP BY` e `LEFT JOIN ... WHERE IS NULL` (detecção de aplicações blindadas) e serialização do painel executivo `dashboard_devsecops.json`.
+
+---
+
+### 🔹 Semana 3 — Segurança de APIs HTTP, OWASP API Security & Back-end REST
+
+#### 15. Auditoria de APIs HTTP, *Security Headers* e *Banner Grabbing* (`Dia15_Auditoria_Headers_HTTP`)
+* **Contexto (OWASP A05 & API8 - Security Misconfiguration):** Inspeção automatizada de cabeçalhos de resposta HTTP para detectar ausência de proteções contra *Man-in-the-Middle* (`Strict-Transport-Security`), *MIME Sniffing* (`X-Content-Type-Options`) e *Clickjacking* (`X-Frame-Options`), além de identificar vazamento de versão de servidor no header `Server` (*Banner Grabbing*).
+* **Implementação (`DIA15_auditor_http.py`):** Classe `AuditorHeadersHTTP` que desserializa lotes de respostas HTTP (`json.load`), avalia conformidade de headers e `status_code`, persiste os resultados em SQLite (`auditoria_http.db`) e gera relatórios de endpoints vulneráveis (`WHERE nivel_risco != 'SEGURO'`) e métricas agrupadas por criticidade (`GROUP BY nivel_risco`).
 
 
 
