@@ -67,10 +67,15 @@ python-appsec-backend/
 │       ├── devsecops_vulns.db
 │       └── dashboard_devsecops.json
 └── Semana3_APIs_e_Web_Security/
-    └── Dia15_Auditoria_Headers_HTTP/
-        ├── DIA15_auditor_http.py
-        ├── respostas_apis.json
-        └── auditoria_http.db
+    ├── Dia15_Auditoria_Headers_HTTP/
+    │   ├── DIA15_auditor_http.py
+    │   ├── respostas_apis.json
+    │   └── auditoria_http.db
+    └── Dia16_IDOR_e_Rate_Limiting/
+        ├── DIA16_idor_rate_limit.py
+        ├── trafego_api_bancaria.json
+        ├── monitor_api_bancaria.db
+        └── alerta_soc_api.json
 ```
 
 ---
@@ -146,6 +151,10 @@ python-appsec-backend/
 #### 15. Auditoria de APIs HTTP, *Security Headers* e *Banner Grabbing* (`Dia15_Auditoria_Headers_HTTP`)
 * **Contexto (OWASP A05 & API8 - Security Misconfiguration):** Inspeção automatizada de cabeçalhos de resposta HTTP para detectar ausência de proteções contra *Man-in-the-Middle* (`Strict-Transport-Security`), *MIME Sniffing* (`X-Content-Type-Options`) e *Clickjacking* (`X-Frame-Options`), além de identificar vazamento de versão de servidor no header `Server` (*Banner Grabbing*).
 * **Implementação (`DIA15_auditor_http.py`):** Classe `AuditorHeadersHTTP` que desserializa lotes de respostas HTTP (`json.load`), avalia conformidade de headers e `status_code`, persiste os resultados em SQLite (`auditoria_http.db`) e gera relatórios de endpoints vulneráveis (`WHERE nivel_risco != 'SEGURO'`) e métricas agrupadas por criticidade (`GROUP BY nivel_risco`).
+
+#### 16. Detecção de BOLA / IDOR e Abuso de *Rate Limiting* em API Bancária (`Dia16_IDOR_e_Rate_Limiting`)
+* **Contexto (OWASP API1:2023 & API4:2023 - BOLA/IDOR & Rate Limiting):** Monitoramento de tráfego de API (`/api/v1/contas/{id}/extrato`) para identificar clientes tentando acessar contas bancárias de terceiros (respeitando exceções RBAC para administradores) e IPs abusando do limite de taxa de requisições (*scraping*/automação).
+* **Implementação (`DIA16_idor_rate_limit.py`):** Classe `MonitorSegurancaAPI` que ingere logs JSON (`json.load`), classifica tentativas de IDOR com persistência em SQLite, gera rankings analíticos com `GROUP BY`, `HAVING total >= ?` e `ORDER BY DESC`, e exporta alertas estruturados em `alerta_soc_api.json`.
 
 
 

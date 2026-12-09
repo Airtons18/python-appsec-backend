@@ -1,0 +1,106 @@
+[
+    {
+        "timestamp": "2026-12-01 10:00:01",
+        "usuario_autenticado_id": 101,
+        "perfil_usuario": "CLIENTE",
+        "recurso_conta_id": 101,
+        "ip_origem": "192.168.1.10",
+        "endpoint": "/api/v1/contas/101/extrato"
+    },
+    {
+        "timestamp": "2026-12-01 10:00:05",
+        "usuario_autenticado_id": 1,
+        "perfil_usuario": "ADMIN",
+        "recurso_conta_id": 101,
+        "ip_origem": "10.0.0.5",
+        "endpoint": "/api/v1/contas/101/extrato"
+    },
+    {
+        "timestamp": "2026-12-01 10:00:09",
+        "usuario_autenticado_id": 1,
+        "perfil_usuario": "ADMIN",
+        "recurso_conta_id": 102,
+        "ip_origem": "10.0.0.5",
+        "endpoint": "/api/v1/contas/102/extrato"
+    },
+    {
+        "timestamp": "2026-12-01 10:01:12",
+        "usuario_autenticado_id": 102,
+        "perfil_usuario": "CLIENTE",
+        "recurso_conta_id": 101,
+        "ip_origem": "177.45.10.22",
+        "endpoint": "/api/v1/contas/101/extrato"
+    },
+    {
+        "timestamp": "2026-12-01 10:02:00",
+        "usuario_autenticado_id": 105,
+        "perfil_usuario": "CLIENTE",
+        "recurso_conta_id": 101,
+        "ip_origem": "185.220.101.88",
+        "endpoint": "/api/v1/contas/101/extrato"
+    },
+    {
+        "timestamp": "2026-12-01 10:02:01",
+        "usuario_autenticado_id": 105,
+        "perfil_usuario": "CLIENTE",
+        "recurso_conta_id": 102,
+        "ip_origem": "185.220.101.88",
+        "endpoint": "/api/v1/contas/102/extrato"
+    },
+    {
+        "timestamp": "2026-12-01 10:02:02",
+        "usuario_autenticado_id": 105,
+        "perfil_usuario": "CLIENTE",
+        "recurso_conta_id": 103,
+        "ip_origem": "185.220.101.88",
+        "endpoint": "/api/v1/contas/103/extrato"
+    },
+    {
+        "timestamp": "2026-12-01 10:02:03",
+        "usuario_autenticado_id": 105,
+        "perfil_usuario": "CLIENTE",
+        "recurso_conta_id": 104,
+        "ip_origem": "185.220.101.88",
+        "endpoint": "/api/v1/contas/104/extrato"
+    },
+    {
+        "timestamp": "2026-12-01 10:02:04",
+        "usuario_autenticado_id": 105,
+        "perfil_usuario": "CLIENTE",
+        "recurso_conta_id": 106,
+        "ip_origem": "185.220.101.88",
+        "endpoint": "/api/v1/contas/106/extrato"
+    },
+    {
+        "timestamp": "2026-12-01 10:03:10",
+        "usuario_autenticado_id": 103,
+        "perfil_usuario": "CLIENTE",
+        "recurso_conta_id": 103,
+        "ip_origem": "200.150.20.9",
+        "endpoint": "/api/v1/contas/103/extrato"
+    },
+    {
+        "timestamp": "2026-12-01 10:03:11",
+        "usuario_autenticado_id": 103,
+        "perfil_usuario": "CLIENTE",
+        "recurso_conta_id": 103,
+        "ip_origem": "200.150.20.9",
+        "endpoint": "/api/v1/contas/103/extrato"
+    },
+    {
+        "timestamp": "2026-12-01 10:03:12",
+        "usuario_autenticado_id": 103,
+        "perfil_usuario": "CLIENTE",
+        "recurso_conta_id": 103,
+        "ip_origem": "200.150.20.9",
+        "endpoint": "/api/v1/contas/103/extrato"
+    },
+    {
+        "timestamp": "2026-12-01 10:03:13",
+        "usuario_autenticado_id": 103,
+        "perfil_usuario": "CLIENTE",
+        "recurso_conta_id": 103,
+        "ip_origem": "200.150.20.9",
+        "endpoint": "/api/v1/contas/103/extrato"
+    }
+]
