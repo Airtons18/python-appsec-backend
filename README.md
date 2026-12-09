@@ -71,11 +71,14 @@ python-appsec-backend/
     │   ├── DIA15_auditor_http.py
     │   ├── respostas_apis.json
     │   └── auditoria_http.db
-    └── Dia16_IDOR_e_Rate_Limiting/
-        ├── DIA16_idor_rate_limit.py
-        ├── trafego_api_bancaria.json
-        ├── monitor_api_bancaria.db
-        └── alerta_soc_api.json
+    ├── Dia16_IDOR_e_Rate_Limiting/
+    │   ├── DIA16_idor_rate_limit.py
+    │   ├── trafego_api_bancaria.json
+    │   ├── monitor_api_bancaria.db
+    │   └── alerta_soc_api.json
+    └── Dia17_Scanner_HTTP_Real_Requests/
+        ├── DIA17_scanner_web_real.py
+        └── scanner_web_real.db
 ```
 
 ---
@@ -155,6 +158,10 @@ python-appsec-backend/
 #### 16. Detecção de BOLA / IDOR e Abuso de *Rate Limiting* em API Bancária (`Dia16_IDOR_e_Rate_Limiting`)
 * **Contexto (OWASP API1:2023 & API4:2023 - BOLA/IDOR & Rate Limiting):** Monitoramento de tráfego de API (`/api/v1/contas/{id}/extrato`) para identificar clientes tentando acessar contas bancárias de terceiros (respeitando exceções RBAC para administradores) e IPs abusando do limite de taxa de requisições (*scraping*/automação).
 * **Implementação (`DIA16_idor_rate_limit.py`):** Classe `MonitorSegurancaAPI` que ingere logs JSON (`json.load`), classifica tentativas de IDOR com persistência em SQLite, gera rankings analíticos com `GROUP BY`, `HAVING total >= ?` e `ORDER BY DESC`, e exporta alertas estruturados em `alerta_soc_api.json`.
+
+#### 17. Scanner Real de *Security Headers* HTTP na Internet (`Dia17_Scanner_HTTP_Real_Requests`)
+* **Contexto (Reconhecimento Passivo & OWASP A05):** Varredura ao vivo em servidores públicos da internet utilizando requisições HTTP `GET` reais (`requests`) com controle de `timeout` e resiliência a falhas de DNS/rede para auditar cabeçalhos de segurança e exposição do header `Server`.
+* **Implementação (`DIA17_scanner_web_real.py`):** Classe `ScannerWebReal` executando `requests.get(url, timeout=5)`, aplicando fallback `'OCULTO'` para `Server` ausente, contabilizando headers de proteção faltantes, classificando endpoints em `VULNERAVEL`, `ALERTA` ou `SEGURO` e persistindo a auditoria em SQLite (`scanner_web_real.db`).
 
 
 
