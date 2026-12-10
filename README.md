@@ -76,9 +76,13 @@ python-appsec-backend/
     │   ├── trafego_api_bancaria.json
     │   ├── monitor_api_bancaria.db
     │   └── alerta_soc_api.json
-    └── Dia17_Scanner_HTTP_Real_Requests/
-        ├── DIA17_scanner_web_real.py
-        └── scanner_web_real.db
+    ├── Dia17_Scanner_HTTP_Real_Requests/
+    │   ├── DIA17_scanner_web_real.py
+    │   └── scanner_web_real.db
+    └── Dia18_Threat_Intelligence_API_JSON/
+        ├── DIA18_threat_intel.py
+        ├── ips_suspeitos.txt
+        └── threat_intel.db
 ```
 
 ---
@@ -162,6 +166,10 @@ python-appsec-backend/
 #### 17. Scanner Real de *Security Headers* HTTP na Internet (`Dia17_Scanner_HTTP_Real_Requests`)
 * **Contexto (Reconhecimento Passivo & OWASP A05):** Varredura ao vivo em servidores públicos da internet utilizando requisições HTTP `GET` reais (`requests`) com controle de `timeout` e resiliência a falhas de DNS/rede para auditar cabeçalhos de segurança e exposição do header `Server`.
 * **Implementação (`DIA17_scanner_web_real.py`):** Classe `ScannerWebReal` executando `requests.get(url, timeout=5)`, aplicando fallback `'OCULTO'` para `Server` ausente, contabilizando headers de proteção faltantes, classificando endpoints em `VULNERAVEL`, `ALERTA` ou `SEGURO` e persistindo a auditoria em SQLite (`scanner_web_real.db`).
+
+#### 18. *Threat Intelligence* Real via API REST JSON e *Geo-Blocking* (`Dia18_Threat_Intelligence_API_JSON`)
+* **Contexto (SOC Enrichment / SOAR & Geo-Blocking):** Consulta automatizada de IPs suspeitos em API REST pública (`ip-api.com`) para enriquecimento com país, cidade e provedor ISP, descarte de endereços de rede privada (`192.168.x.x`) e aplicação de política de bloqueio geográfico para acessos estrangeiros.
+* **Implementação (`DIA18_threat_intel.py`):** Classe `ThreatIntelligenceIP` integrando leitura de arquivo `.txt`, consumo de payload JSON ao vivo (`requests.get(...).json()`), validação de status da API, classificação `PERMITIDO` vs. `BLOQUEAR_EXTERIOR` e persistência em SQLite (`threat_intel.db`).
 
 
 
