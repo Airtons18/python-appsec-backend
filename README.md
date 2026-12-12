@@ -83,10 +83,14 @@ python-appsec-backend/
     │   ├── DIA18_threat_intel.py
     │   ├── ips_suspeitos.txt
     │   └── threat_intel.db
-    └── Dia19_Primeira_API_FastAPI/
-        ├── DIA19_api_siem.py
-        ├── main_dia19.py
-        └── api_siem.db
+    ├── Dia19_Primeira_API_FastAPI/
+    │   ├── DIA19_api_siem.py
+    │   ├── main_dia19.py
+    │   └── api_siem.db
+    └── Dia20_Seguranca_API_Key_FastAPI/
+        ├── repositorio_dia20.py
+        ├── main_dia20.py
+        └── cofre_alertas_api.db
 ```
 
 ---
@@ -178,6 +182,10 @@ python-appsec-backend/
 #### 19. API REST Back-End de Gestão de Incidentes SIEM com `FastAPI` e `Pydantic` (`Dia19_Primeira_API_FastAPI`)
 * **Contexto (Engenharia Back-End REST & OpenAPI/Swagger):** Construção de serviço HTTP REST em arquitetura de duas camadas (*Repository Pattern* + Camada de Rotas) com validação automática de contratos JSON e documentação interativa Swagger UI (`/docs`).
 * **Implementação (`DIA19_api_siem.py` & `main_dia19.py`):** Camada `RepositorioSIEM` conectada ao SQLite (`check_same_thread=False`), schema `IncidenteInput(BaseModel)`, endpoints `GET /`, `POST /incidentes`, `GET /incidentes` e `GET /incidentes/{severidade}` com tratamento de erros HTTP via `HTTPException` (`400`/`404`).
+
+#### 20. Blindagem de API `FastAPI` com `X-API-Key` (`401`) & CRUD REST Completo (`Dia20_Seguranca_API_Key_FastAPI`)
+* **Contexto (OWASP API2:2023 - Broken Authentication):** Proteção de endpoints administrativos REST exigindo autenticação via cabeçalho HTTP `x-api-key`, bloqueando acessos não autorizados com `401 Unauthorized` e gerenciando o ciclo completo de alertas (`POST`, `GET`, `PUT`, `DELETE`).
+* **Implementação (`repositorio_dia20.py` & `main_dia20.py`):** Validação centralizada via `Header(default=None)` e `verificar_api_key()`, persistência SQLite com `cursor.rowcount` para retorno semântico de `404 Not Found` e trava de estado `AND status = 'ABERTO'` no `UPDATE`.
 
 
 
