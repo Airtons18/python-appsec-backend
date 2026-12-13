@@ -1,0 +1,49 @@
+{
+    "Total testes realizados": 7,
+    "Resultados": [
+        {
+            "nome_teste": "Health Check Público",
+            "status_esperado": 200,
+            "status_recebido": 200,
+            "resultado": "PASS"
+        },
+        {
+            "nome_teste": "AppSec: Invasão SEM API Key",
+            "status_esperado": 401,
+            "status_recebido": 401,
+            "resultado": "PASS"
+        },
+        {
+            "nome_teste": "AppSec: Invasão com API Key FALSA",
+            "status_esperado": 401,
+            "status_recebido": 401,
+            "resultado": "PASS"
+        },
+        {
+            "nome_teste": "QA/Fuzzing: headers_auth Quebrado com Chave Válida",
+            "status_esperado": 422,
+            "status_recebido": 422,
+            "resultado": "PASS"
+        },
+        {
+            "nome_teste": "Fluxo Autorizado Completo POST",
+            "status_esperado": 200,
+            "status_recebido": 200,
+            "resultado": "PASS"
+        },
+        {
+            "nome_teste": "Fluxo Autorizado Completo GET",
+            "status_esperado": 200,
+            "status_recebido": 200,
+            "resultado": "PASS"
+        },
+        {
+            "nome_teste": "Erro Semântico para ID Inexistente",
+            "status_esperado": 404,
+            "status_recebido": 404,
+            "resultado": "PASS"
+        }
+    ],
+    "Passaram": 7,
+    "Falharam": 0
+}

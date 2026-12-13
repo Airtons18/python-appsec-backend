@@ -87,10 +87,13 @@ python-appsec-backend/
     │   ├── DIA19_api_siem.py
     │   ├── main_dia19.py
     │   └── api_siem.db
-    └── Dia20_Seguranca_API_Key_FastAPI/
-        ├── repositorio_dia20.py
-        ├── main_dia20.py
-        └── cofre_alertas_api.db
+    ├── Dia20_Seguranca_API_Key_FastAPI/
+    │   ├── repositorio_dia20.py
+    │   ├── main_dia20.py
+    │   └── cofre_alertas_api.db
+    └── Dia21_Projeto_Final_QA_AppSec_API/
+        ├── DIA21_qa_appsec_suite.py
+        └── relatorio_qa_appsec.json
 ```
 
 ---
@@ -186,6 +189,10 @@ python-appsec-backend/
 #### 20. Blindagem de API `FastAPI` com `X-API-Key` (`401`) & CRUD REST Completo (`Dia20_Seguranca_API_Key_FastAPI`)
 * **Contexto (OWASP API2:2023 - Broken Authentication):** Proteção de endpoints administrativos REST exigindo autenticação via cabeçalho HTTP `x-api-key`, bloqueando acessos não autorizados com `401 Unauthorized` e gerenciando o ciclo completo de alertas (`POST`, `GET`, `PUT`, `DELETE`).
 * **Implementação (`repositorio_dia20.py` & `main_dia20.py`):** Validação centralizada via `Header(default=None)` e `verificar_api_key()`, persistência SQLite com `cursor.rowcount` para retorno semântico de `404 Not Found` e trava de estado `AND status = 'ABERTO'` no `UPDATE`.
+
+#### 21. Projeto Final (Semana 3) — Suíte Automatizada de Testes de QA & AppSec para API REST (`Dia21_Projeto_Final_QA_AppSec_API`)
+* **Contexto (QA Automation & Security Regression Testing em CI/CD):** Automação ponta a ponta de testes funcionais e de segurança disparados programaticamente via cliente HTTP (`requests`) contra a API `FastAPI` do Dia 20.
+* **Implementação (`DIA21_qa_appsec_suite.py`):** Classe `SuiteTestesAppSec` refatorada com Clean Code (1 método isolado por cenário + injeção de `url_base` e `api_key_valida` no `__init__`), executando 7 asserções automatizadas (`200`, `401` sem chave e chave falsa, `422` fuzzing de contrato Pydantic, fluxo autenticado `POST` + `GET` e `404` em `DELETE` inexistente), exportando `relatorio_qa_appsec.json` (**7/7 PASS**).
 
 
 
