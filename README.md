@@ -66,34 +66,39 @@ python-appsec-backend/
 │       ├── scan_vulnerabilidades.log
 │       ├── devsecops_vulns.db
 │       └── dashboard_devsecops.json
-└── Semana3_APIs_e_Web_Security/
-    ├── Dia15_Auditoria_Headers_HTTP/
-    │   ├── DIA15_auditor_http.py
-    │   ├── respostas_apis.json
-    │   └── auditoria_http.db
-    ├── Dia16_IDOR_e_Rate_Limiting/
-    │   ├── DIA16_idor_rate_limit.py
-    │   ├── trafego_api_bancaria.json
-    │   ├── monitor_api_bancaria.db
-    │   └── alerta_soc_api.json
-    ├── Dia17_Scanner_HTTP_Real_Requests/
-    │   ├── DIA17_scanner_web_real.py
-    │   └── scanner_web_real.db
-    ├── Dia18_Threat_Intelligence_API_JSON/
-    │   ├── DIA18_threat_intel.py
-    │   ├── ips_suspeitos.txt
-    │   └── threat_intel.db
-    ├── Dia19_Primeira_API_FastAPI/
-    │   ├── DIA19_api_siem.py
-    │   ├── main_dia19.py
-    │   └── api_siem.db
-    ├── Dia20_Seguranca_API_Key_FastAPI/
-    │   ├── repositorio_dia20.py
-    │   ├── main_dia20.py
-    │   └── cofre_alertas_api.db
-    └── Dia21_Projeto_Final_QA_AppSec_API/
-        ├── DIA21_qa_appsec_suite.py
-        └── relatorio_qa_appsec.json
+├── Semana3_APIs_e_Web_Security/
+│   ├── Dia15_Auditoria_Headers_HTTP/
+│   │   ├── DIA15_auditor_http.py
+│   │   ├── respostas_apis.json
+│   │   └── auditoria_http.db
+│   ├── Dia16_IDOR_e_Rate_Limiting/
+│   │   ├── DIA16_idor_rate_limit.py
+│   │   ├── trafego_api_bancaria.json
+│   │   ├── monitor_api_bancaria.db
+│   │   └── alerta_soc_api.json
+│   ├── Dia17_Scanner_HTTP_Real_Requests/
+│   │   ├── DIA17_scanner_web_real.py
+│   │   └── scanner_web_real.db
+│   ├── Dia18_Threat_Intelligence_API_JSON/
+│   │   ├── DIA18_threat_intel.py
+│   │   ├── ips_suspeitos.txt
+│   │   └── threat_intel.db
+│   ├── Dia19_Primeira_API_FastAPI/
+│   │   ├── DIA19_api_siem.py
+│   │   ├── main_dia19.py
+│   │   └── api_siem.db
+│   ├── Dia20_Seguranca_API_Key_FastAPI/
+│   │   ├── repositorio_dia20.py
+│   │   ├── main_dia20.py
+│   │   └── cofre_alertas_api.db
+│   └── Dia21_Projeto_Final_QA_AppSec_API/
+│       ├── DIA21_qa_appsec_suite.py
+│       └── relatorio_qa_appsec.json
+└── Semana4_Engenharia_AppSec_Avancada/
+    └── Dia22_Segredos_Env_e_Salt_Criptografico/
+        ├── DIA22_cofre_salt_env.py
+        ├── .env.example
+        └── cofre_blindado_salt.db
 ```
 
 ---
@@ -193,6 +198,14 @@ python-appsec-backend/
 #### 21. Projeto Final (Semana 3) — Suíte Automatizada de Testes de QA & AppSec para API REST (`Dia21_Projeto_Final_QA_AppSec_API`)
 * **Contexto (QA Automation & Security Regression Testing em CI/CD):** Automação ponta a ponta de testes funcionais e de segurança disparados programaticamente via cliente HTTP (`requests`) contra a API `FastAPI` do Dia 20.
 * **Implementação (`DIA21_qa_appsec_suite.py`):** Classe `SuiteTestesAppSec` refatorada com Clean Code (1 método isolado por cenário + injeção de `url_base` e `api_key_valida` no `__init__`), executando 7 asserções automatizadas (`200`, `401` sem chave e chave falsa, `422` fuzzing de contrato Pydantic, fluxo autenticado `POST` + `GET` e `404` em `DELETE` inexistente), exportando `relatorio_qa_appsec.json` (**7/7 PASS**).
+
+---
+
+### 🔹 Semana 4 — Engenharia AppSec Avançada, Criptografia, JWT & Testes CI/CD
+
+#### 22. Gestão de Segredos (`.env` + `.gitignore`) e Hashing PBKDF2 com *Salt* e *Pepper* (`Dia22_Segredos_Env_e_Salt_Criptografico`)
+* **Contexto (OWASP A02 & CWE-798 - Password Storage & Secret Management):** Eliminação de *Hardcoded Secrets* com carregamento via `.env` (protegido pelo `.gitignore` e documentado via `.env.example`) e proteção de senhas contra *Rainbow Tables*, ataques de GPU e *Timing Attacks*.
+* **Implementação (`DIA22_cofre_salt_env.py`):** Classe `CofreBlindadoSalt` com parser `.env` nativo em Python puro, *Salt* aleatório por usuário (`secrets.token_hex(16)`), *Pepper* fora do banco, `hashlib.pbkdf2_hmac('sha256', ..., 600000)` (padrão OWASP) e verificação em tempo constante via `secrets.compare_digest`.
 
 
 
