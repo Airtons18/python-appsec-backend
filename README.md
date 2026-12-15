@@ -95,10 +95,13 @@ python-appsec-backend/
 │       ├── DIA21_qa_appsec_suite.py
 │       └── relatorio_qa_appsec.json
 └── Semana4_Engenharia_AppSec_Avancada/
-    └── Dia22_Segredos_Env_e_Salt_Criptografico/
-        ├── DIA22_cofre_salt_env.py
-        ├── .env.example
-        └── cofre_blindado_salt.db
+    ├── Dia22_Segredos_Env_e_Salt_Criptografico/
+    │   ├── DIA22_cofre_salt_env.py
+    │   ├── .env.example
+    │   └── cofre_blindado_salt.db
+    └── Dia23_Autenticacao_JWT_PyJWT/
+        ├── DIA23_gerenciador_jwt.py
+        └── .env.example
 ```
 
 ---
@@ -206,6 +209,10 @@ python-appsec-backend/
 #### 22. Gestão de Segredos (`.env` + `.gitignore`) e Hashing PBKDF2 com *Salt* e *Pepper* (`Dia22_Segredos_Env_e_Salt_Criptografico`)
 * **Contexto (OWASP A02 & CWE-798 - Password Storage & Secret Management):** Eliminação de *Hardcoded Secrets* com carregamento via `.env` (protegido pelo `.gitignore` e documentado via `.env.example`) e proteção de senhas contra *Rainbow Tables*, ataques de GPU e *Timing Attacks*.
 * **Implementação (`DIA22_cofre_salt_env.py`):** Classe `CofreBlindadoSalt` com parser `.env` nativo em Python puro, *Salt* aleatório por usuário (`secrets.token_hex(16)`), *Pepper* fora do banco, `hashlib.pbkdf2_hmac('sha256', ..., 600000)` (padrão OWASP) e verificação em tempo constante via `secrets.compare_digest`.
+
+#### 23. Autenticação Moderna com **JWT (*JSON Web Tokens* — `PyJWT`)** e Controle de Expiração (`Dia23_Autenticacao_JWT_PyJWT`)
+* **Contexto (RFC 7519 & OWASP API2 - Stateless Authentication):** Emissão e validação de tokens JWT assinados com `HS256` carregado via `.env`, garantindo integridade contra forja de privilégios (`perfil`) e bloqueio automático de sessões expiradas.
+* **Implementação (`DIA23_gerenciador_jwt.py`):** Classe `GerenciadorJWT` emitindo payloads com `sub`, `perfil`, `iat` e `exp` (`datetime.now(timezone.utc) + timedelta`) via `jwt.encode` e diferenciando na validação (`jwt.decode`) tokens legítimos, expirados (`ExpiredSignatureError`) e adulterados (`InvalidTokenError`).
 
 
 
