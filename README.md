@@ -102,9 +102,15 @@ python-appsec-backend/
     ├── Dia23_Autenticacao_JWT_PyJWT/
     │   ├── DIA23_gerenciador_jwt.py
     │   └── .env.example
-    └── Dia24_API_FastAPI_JWT_RBAC/
+    ├── Dia24_API_FastAPI_JWT_RBAC/
+    │   ├── seguranca_dia24.py
+    │   ├── main_dia24.py
+    │   ├── .env.example
+    │   └── api_auth_jwt.db
+    └── Dia25_TestClient_Unittest_e_Fixacao_Depends/
         ├── seguranca_dia24.py
         ├── main_dia24.py
+        ├── test_api_jwt_dia25.py
         ├── .env.example
         └── api_auth_jwt.db
 ```
@@ -222,6 +228,10 @@ python-appsec-backend/
 #### 24. API REST `FastAPI` com Login, **PBKDF2 Salt/Pepper**, **JWT `HTTPBearer`** & **RBAC (`401` vs `403`)** (`Dia24_API_FastAPI_JWT_RBAC`)
 * **Contexto (OWASP API2 & API5 - Broken Authentication & Function Level Authorization):** Integração completa de autenticação *stateless* com JWT Bearer Token e controle de acesso por cargo (`ADMIN` vs `ANALISTA`), diferenciando `401 Unauthorized` de `403 Forbidden`.
 * **Implementação (`seguranca_dia24.py` & `main_dia24.py`):** Arquitetura em 2 camadas unindo `.env`, `PBKDF2-HMAC-SHA256` (600k iterações + Salt + Pepper), `PyJWT` (`HS256` com expiração de 15 min) e `FastAPI` `HTTPBearer` + `Depends` (fluxo 🔒 Authorize no Swagger UI).
+
+#### 25. Suíte Automatizada de Testes CI/CD (`unittest` + `FastAPI TestClient`) & `OAuth2PasswordBearer` (`Dia25_TestClient_Unittest_e_Fixacao_Depends`)
+* **Contexto (QA Automation CI/CD & Dependency Injection):** Execução de testes de integração e regressão de segurança em memória (sem necessidade de subir servidor externo), garantindo proteção contínua das rotas JWT e RBAC.
+* **Implementação (`test_api_jwt_dia25.py` & `main_dia24.py`):** Nova rota administrativa `/auditoria-seguranca` com `Depends(oauth_scheme)` e 5 testes automatizados em `unittest.TestCase` + `TestClient(app)` validando `401`, `403`, `200` e contratos JSON (**5/5 OK**).
 
 
 
