@@ -99,9 +99,14 @@ python-appsec-backend/
     │   ├── DIA22_cofre_salt_env.py
     │   ├── .env.example
     │   └── cofre_blindado_salt.db
-    └── Dia23_Autenticacao_JWT_PyJWT/
-        ├── DIA23_gerenciador_jwt.py
-        └── .env.example
+    ├── Dia23_Autenticacao_JWT_PyJWT/
+    │   ├── DIA23_gerenciador_jwt.py
+    │   └── .env.example
+    └── Dia24_API_FastAPI_JWT_RBAC/
+        ├── seguranca_dia24.py
+        ├── main_dia24.py
+        ├── .env.example
+        └── api_auth_jwt.db
 ```
 
 ---
@@ -213,6 +218,10 @@ python-appsec-backend/
 #### 23. Autenticação Moderna com **JWT (*JSON Web Tokens* — `PyJWT`)** e Controle de Expiração (`Dia23_Autenticacao_JWT_PyJWT`)
 * **Contexto (RFC 7519 & OWASP API2 - Stateless Authentication):** Emissão e validação de tokens JWT assinados com `HS256` carregado via `.env`, garantindo integridade contra forja de privilégios (`perfil`) e bloqueio automático de sessões expiradas.
 * **Implementação (`DIA23_gerenciador_jwt.py`):** Classe `GerenciadorJWT` emitindo payloads com `sub`, `perfil`, `iat` e `exp` (`datetime.now(timezone.utc) + timedelta`) via `jwt.encode` e diferenciando na validação (`jwt.decode`) tokens legítimos, expirados (`ExpiredSignatureError`) e adulterados (`InvalidTokenError`).
+
+#### 24. API REST `FastAPI` com Login, **PBKDF2 Salt/Pepper**, **JWT `HTTPBearer`** & **RBAC (`401` vs `403`)** (`Dia24_API_FastAPI_JWT_RBAC`)
+* **Contexto (OWASP API2 & API5 - Broken Authentication & Function Level Authorization):** Integração completa de autenticação *stateless* com JWT Bearer Token e controle de acesso por cargo (`ADMIN` vs `ANALISTA`), diferenciando `401 Unauthorized` de `403 Forbidden`.
+* **Implementação (`seguranca_dia24.py` & `main_dia24.py`):** Arquitetura em 2 camadas unindo `.env`, `PBKDF2-HMAC-SHA256` (600k iterações + Salt + Pepper), `PyJWT` (`HS256` com expiração de 15 min) e `FastAPI` `HTTPBearer` + `Depends` (fluxo 🔒 Authorize no Swagger UI).
 
 
 
