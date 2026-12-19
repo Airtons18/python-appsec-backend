@@ -107,12 +107,15 @@ python-appsec-backend/
     │   ├── main_dia24.py
     │   ├── .env.example
     │   └── api_auth_jwt.db
-    └── Dia25_TestClient_Unittest_e_Fixacao_Depends/
-        ├── seguranca_dia24.py
-        ├── main_dia24.py
-        ├── test_api_jwt_dia25.py
-        ├── .env.example
-        └── api_auth_jwt.db
+    ├── Dia25_TestClient_Unittest_e_Fixacao_Depends/
+    │   ├── seguranca_dia24.py
+    │   ├── main_dia24.py
+    │   ├── test_api_jwt_dia25.py
+    │   ├── .env.example
+    │   └── api_auth_jwt.db
+    └── Dia26_Security_Logging_OWASP_A09/
+        ├── DIA26_security_logger.py
+        └── auditoria_appsec.log
 ```
 
 ---
@@ -232,6 +235,10 @@ python-appsec-backend/
 #### 25. Suíte Automatizada de Testes CI/CD (`unittest` + `FastAPI TestClient`) & `OAuth2PasswordBearer` (`Dia25_TestClient_Unittest_e_Fixacao_Depends`)
 * **Contexto (QA Automation CI/CD & Dependency Injection):** Execução de testes de integração e regressão de segurança em memória (sem necessidade de subir servidor externo), garantindo proteção contínua das rotas JWT e RBAC.
 * **Implementação (`test_api_jwt_dia25.py` & `main_dia24.py`):** Nova rota administrativa `/auditoria-seguranca` com `Depends(oauth_scheme)` e 5 testes automatizados em `unittest.TestCase` + `TestClient(app)` validando `401`, `403`, `200` e contratos JSON (**5/5 OK**).
+
+#### 26. *Security Logging* (OWASP A09) com `logging` & Sanitização LGPD/Token via Regex (`Dia26_Security_Logging_OWASP_A09`)
+* **Contexto (OWASP A09 - Security Logging & LGPD):** Substituição de `print()` por trilha de auditoria persistente com timestamp e níveis de severidade (`INFO`, `WARNING`, `CRITICAL`), prevenindo vazamento acidental de CPFs e tokens `Bearer` em arquivos `.log`.
+* **Implementação (`DIA26_security_logger.py`):** Classe `AuditorSegurancaLog` combinando `logging.basicConfig`, mascaramento automático via Expressões Regulares (`re.sub`) e leitura/contabilização forense do arquivo `auditoria_appsec.log`.
 
 
 

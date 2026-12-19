@@ -1,0 +1,4 @@
+2026-12-12 10:12:34,779 | INFO | {user=airton_admin | ip=192.168.1.10 | msg=Login realizado com sucesso}
+2026-12-12 10:12:34,779 | WARNING | {user=airton_admin | ip=177.45.10.22 | msg=Falha de login cliente CPF ***CPF-OCULTO***}
+2026-12-12 10:12:34,779 | CRITICAL | {user=airton_admin | ip=185.220.101.5 | msg=Tentativa de acesso admin com Bearer ***TOKEN-OCULTO***}
+2026-12-12 10:12:34,780 | CRITICAL | {user=airton_admin | ip=185.220.101.5 | msg=SQL Injection detectado na rota /login}
