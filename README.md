@@ -113,9 +113,18 @@ python-appsec-backend/
     │   ├── test_api_jwt_dia25.py
     │   ├── .env.example
     │   └── api_auth_jwt.db
-    └── Dia26_Security_Logging_OWASP_A09/
-        ├── DIA26_security_logger.py
-        └── auditoria_appsec.log
+    ├── Dia26_Security_Logging_OWASP_A09/
+    │   ├── DIA26_security_logger.py
+    │   └── auditoria_appsec.log
+    └── Projeto_Final_SentinelAPI/  # Capstone (Dias 27 a 30 — Sprints 1 a 4)
+        ├── auditoria_log.py
+        ├── database_soc.py
+        ├── auth_jwt.py
+        ├── main_sentinel.py
+        ├── test_sentinel_api.py
+        ├── .env.example
+        ├── sentinel_soc.db
+        └── sentinel_soc.log
 ```
 
 ---
@@ -240,7 +249,13 @@ python-appsec-backend/
 * **Contexto (OWASP A09 - Security Logging & LGPD):** Substituição de `print()` por trilha de auditoria persistente com timestamp e níveis de severidade (`INFO`, `WARNING`, `CRITICAL`), prevenindo vazamento acidental de CPFs e tokens `Bearer` em arquivos `.log`.
 * **Implementação (`DIA26_security_logger.py`):** Classe `AuditorSegurancaLog` combinando `logging.basicConfig`, mascaramento automático via Expressões Regulares (`re.sub`) e leitura/contabilização forense do arquivo `auditoria_appsec.log`.
 
+#### 27 a 30. Projeto Capstone Final — **`SentinelAPI`: Plataforma Corporativa de Gestão de Incidentes SOC & AppSec** (`Projeto_Final_SentinelAPI`)
+> **Nota sobre a organização dos Dias 27, 28, 29 e 30:** Os últimos 4 dias da trilha de 30 dias foram executados de forma incremental em **4 Sprints** dentro deste único projeto integrado (`Projeto_Final_SentinelAPI`), consolidando toda a stack de Engenharia Back-End, SQL, Criptografia, OWASP API Top 10 e QA Automation.
 
+* **Dia 27 (Sprint 1 — Dados, Criptografia & Auditoria):** `database_soc.py` (`BancoSentinelSQL` com `.env`, SQLite relacional `FOREIGN KEY ... ON DELETE CASCADE`, **PBKDF2-HMAC-SHA256 600k + Salt/Pepper**, *Account Lockout* persistente na 3ª falha e `INNER JOIN`) + `auditoria_log.py` (`AuditoriaSOC` com `logging` e sanitização LGPD/Bearer via `re.sub`).
+* **Dia 28 (Sprint 2 — Autenticação JWT & Servidor REST `FastAPI`):** `auth_jwt.py` (`GerenciadorJWTSentinel` com chave 50+ bytes RFC 7518 e claim `id_usuario`) + `main_sentinel.py` (servidor REST com `HTTPBearer` + `Depends`, status `423 Locked` para contas bloqueadas, RBAC `403 Forbidden` e trilha de auditoria automática).
+* **Dia 29 (Sprint 3 — Suíte Automatizada de QA & AppSec):** `test_sentinel_api.py` (`unittest` + `FastAPI TestClient` + `setUpClass` idempotente validando health check, duplicidade `400`, brute force/`423`, RBAC `403`, desbloqueio `200`/`404`, bloqueio `401`, ciclo completo de incidentes via `INNER JOIN` e sanitização LGPD no `.log`).
+* **Dia 30 (Sprint 4 — Blindagem Anti-BOLA/IDOR, Métricas SOC & Suíte 10/10):** proteção real contra **OWASP API1 (BOLA/IDOR)** em `PUT /incidentes/{id}/mitigar` (`buscar_incidentes_por_id` validando propriedade `id_responsavel == id_usuario` ou perfil `ADMIN`), novo endpoint executivo `GET /admin/metricas` (`obter_metricas_soc` com agregações SQL `COUNT(*)`/`GROUP BY` protegido por RBAC) e expansão da suíte para **10/10 testes automatizados OK** com validação de contrato JSON.
 
 ---
 

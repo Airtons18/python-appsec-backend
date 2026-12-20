@@ -1,0 +1,58 @@
+2026-12-20 09:56:49,276 | INFO | HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+2026-12-20 09:56:50,072 | INFO | {evento=/registrar | detalhe=Cadastro de usuário realizado}
+2026-12-20 09:56:50,074 | INFO | HTTP Request: POST http://testserver/registrar "HTTP/1.1 200 OK"
+2026-12-20 09:56:50,791 | INFO | {evento=/registrar | detalhe=Cadastro de usuário realizado}
+2026-12-20 09:56:50,793 | INFO | HTTP Request: POST http://testserver/registrar "HTTP/1.1 200 OK"
+2026-12-20 09:56:51,457 | INFO | HTTP Request: POST http://testserver/registrar "HTTP/1.1 400 Bad Request"
+2026-12-20 09:56:52,150 | INFO | {evento=/login | detalhe=Usuário autenticado com sucesso.}
+2026-12-20 09:56:52,152 | INFO | HTTP Request: POST http://testserver/login "HTTP/1.1 200 OK"
+2026-12-20 09:56:52,864 | INFO | {evento=/registrar | detalhe=Cadastro de usuário realizado}
+2026-12-20 09:56:52,867 | INFO | HTTP Request: POST http://testserver/registrar "HTTP/1.1 200 OK"
+2026-12-20 09:56:53,768 | WARNING | {evento=/login | detalhe=Falha na autenticação usuário não autorizado.}
+2026-12-20 09:56:53,771 | INFO | HTTP Request: POST http://testserver/login "HTTP/1.1 401 Unauthorized"
+2026-12-20 09:56:54,620 | WARNING | {evento=/login | detalhe=Falha na autenticação usuário não autorizado.}
+2026-12-20 09:56:54,622 | INFO | HTTP Request: POST http://testserver/login "HTTP/1.1 401 Unauthorized"
+2026-12-20 09:56:55,447 | WARNING | {evento=/login | detalhe=Falha na autenticação usuário não autorizado.}
+2026-12-20 09:56:55,450 | INFO | HTTP Request: POST http://testserver/login "HTTP/1.1 401 Unauthorized"
+2026-12-20 09:56:55,454 | CRITICAL | {evento=/login | detalhe=Falha na autenticação usuário bloqueado.}
+2026-12-20 09:56:55,455 | INFO | HTTP Request: POST http://testserver/login "HTTP/1.1 423 Locked"
+2026-12-20 09:56:56,168 | INFO | {evento=/login | detalhe=Usuário autenticado com sucesso.}
+2026-12-20 09:56:56,171 | INFO | HTTP Request: POST http://testserver/login "HTTP/1.1 200 OK"
+2026-12-20 09:56:56,176 | CRITICAL | {evento=Admin desbloquear | detalhe=Tentativa de acesso a pagina admin usuario:analista_qa}
+2026-12-20 09:56:56,177 | INFO | HTTP Request: PUT http://testserver/admin/desbloquear/vitima_qa "HTTP/1.1 403 Forbidden"
+2026-12-20 09:56:56,869 | INFO | {evento=/login | detalhe=Usuário autenticado com sucesso.}
+2026-12-20 09:56:56,871 | INFO | HTTP Request: POST http://testserver/login "HTTP/1.1 200 OK"
+2026-12-20 09:56:56,884 | WARNING | {evento=Desbloqueio | detalhe=Admin admin_qa}
+2026-12-20 09:56:56,886 | INFO | HTTP Request: PUT http://testserver/admin/desbloquear/vitima_qa "HTTP/1.1 200 OK"
+2026-12-20 09:56:56,893 | INFO | HTTP Request: PUT http://testserver/admin/desbloquear/fantasma "HTTP/1.1 404 Not Found"
+2026-12-20 09:56:57,573 | INFO | {evento=/login | detalhe=Usuário autenticado com sucesso.}
+2026-12-20 09:56:57,575 | INFO | HTTP Request: POST http://testserver/login "HTTP/1.1 200 OK"
+2026-12-20 09:56:57,582 | INFO | HTTP Request: GET http://testserver/incidentes "HTTP/1.1 401 Unauthorized"
+2026-12-20 09:56:57,586 | WARNING | {evento=Valida token | detalhe=Erro ao validar o token}
+2026-12-20 09:56:57,588 | INFO | HTTP Request: GET http://testserver/incidentes "HTTP/1.1 401 Unauthorized"
+2026-12-20 09:56:58,309 | INFO | {evento=/login | detalhe=Usuário autenticado com sucesso.}
+2026-12-20 09:56:58,311 | INFO | HTTP Request: POST http://testserver/login "HTTP/1.1 200 OK"
+2026-12-20 09:56:58,324 | CRITICAL | {evento=Criar incidente | detalhe=Incidente /.env?cpf=***CPF-OCULTO***, (IP: 147.169.200.1)}
+2026-12-20 09:56:58,327 | INFO | HTTP Request: POST http://testserver/incidentes "HTTP/1.1 200 OK"
+2026-12-20 09:56:58,334 | INFO | HTTP Request: GET http://testserver/incidentes "HTTP/1.1 200 OK"
+2026-12-20 09:56:58,347 | INFO | {evento=Atualizando Incidente | detalhe=Atualizando status do incidente id: 28}
+2026-12-20 09:56:58,349 | INFO | HTTP Request: PUT http://testserver/incidentes/28/mitigar "HTTP/1.1 200 OK"
+2026-12-20 09:56:58,356 | INFO | HTTP Request: PUT http://testserver/incidentes/28/mitigar "HTTP/1.1 404 Not Found"
+2026-12-20 09:56:58,361 | INFO | HTTP Request: GET http://testserver/incidentes "HTTP/1.1 200 OK"
+2026-12-20 09:56:59,256 | INFO | {evento=/login | detalhe=Usuário autenticado com sucesso.}
+2026-12-20 09:56:59,258 | INFO | HTTP Request: POST http://testserver/login "HTTP/1.1 200 OK"
+2026-12-20 09:56:59,265 | INFO | HTTP Request: GET http://testserver/incidentes "HTTP/1.1 200 OK"
+2026-12-20 09:56:59,269 | CRITICAL | {evento=BOLA/IDOR | detalhe=Usuario:63 tentando acessar:62}
+2026-12-20 09:56:59,271 | INFO | HTTP Request: PUT http://testserver/incidentes/28/mitigar "HTTP/1.1 403 Forbidden"
+2026-12-20 09:56:59,286 | CRITICAL | {evento=Criar incidente | detalhe=Incidente /client?cpf=***CPF-OCULTO***, (IP: 193.169.98.45)}
+2026-12-20 09:56:59,289 | INFO | HTTP Request: POST http://testserver/incidentes "HTTP/1.1 200 OK"
+2026-12-20 09:56:59,296 | INFO | HTTP Request: GET http://testserver/incidentes "HTTP/1.1 200 OK"
+2026-12-20 09:56:59,310 | INFO | {evento=Atualizando Incidente | detalhe=Atualizando status do incidente id: 29}
+2026-12-20 09:56:59,313 | INFO | HTTP Request: PUT http://testserver/incidentes/29/mitigar "HTTP/1.1 200 OK"
+2026-12-20 09:57:00,065 | INFO | {evento=/login | detalhe=Usuário autenticado com sucesso.}
+2026-12-20 09:57:00,068 | INFO | HTTP Request: POST http://testserver/login "HTTP/1.1 200 OK"
+2026-12-20 09:57:00,074 | CRITICAL | {evento=metricas | detalhe=Area nao permitida usuario: analista_qa}
+2026-12-20 09:57:00,076 | INFO | HTTP Request: GET http://testserver/admin/metricas "HTTP/1.1 403 Forbidden"
+2026-12-20 09:57:00,772 | INFO | {evento=/login | detalhe=Usuário autenticado com sucesso.}
+2026-12-20 09:57:00,774 | INFO | HTTP Request: POST http://testserver/login "HTTP/1.1 200 OK"
+2026-12-20 09:57:00,782 | INFO | HTTP Request: GET http://testserver/admin/metricas "HTTP/1.1 200 OK"
