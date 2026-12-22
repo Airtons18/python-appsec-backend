@@ -1,6 +1,7 @@
 # Segredos locais (NUNCA subir para o GitHub!)
 .env
 
-# Cache compilado do Python
+# Cache compilado do Python e pytest
 __pycache__/
 *.pyc
+.pytest_cache/

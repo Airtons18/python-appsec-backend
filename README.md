@@ -125,6 +125,10 @@ python-appsec-backend/
         ├── .env.example
         ├── sentinel_soc.db
         └── sentinel_soc.log
+└── Semana5_Pytest_CICD_DevSecOps/
+    └── Dia31_Pytest_Politica_Senhas/
+        ├── politica_senha.py
+        └── test_politica_senha.py
 ```
 
 ---
@@ -256,6 +260,14 @@ python-appsec-backend/
 * **Dia 28 (Sprint 2 — Autenticação JWT & Servidor REST `FastAPI`):** `auth_jwt.py` (`GerenciadorJWTSentinel` com chave 50+ bytes RFC 7518 e claim `id_usuario`) + `main_sentinel.py` (servidor REST com `HTTPBearer` + `Depends`, status `423 Locked` para contas bloqueadas, RBAC `403 Forbidden` e trilha de auditoria automática).
 * **Dia 29 (Sprint 3 — Suíte Automatizada de QA & AppSec):** `test_sentinel_api.py` (`unittest` + `FastAPI TestClient` + `setUpClass` idempotente validando health check, duplicidade `400`, brute force/`423`, RBAC `403`, desbloqueio `200`/`404`, bloqueio `401`, ciclo completo de incidentes via `INNER JOIN` e sanitização LGPD no `.log`).
 * **Dia 30 (Sprint 4 — Blindagem Anti-BOLA/IDOR, Métricas SOC & Suíte 10/10):** proteção real contra **OWASP API1 (BOLA/IDOR)** em `PUT /incidentes/{id}/mitigar` (`buscar_incidentes_por_id` validando propriedade `id_responsavel == id_usuario` ou perfil `ADMIN`), novo endpoint executivo `GET /admin/metricas` (`obter_metricas_soc` com agregações SQL `COUNT(*)`/`GROUP BY` protegido por RBAC) e expansão da suíte para **10/10 testes automatizados OK** com validação de contrato JSON.
+
+---
+
+### 🔹 Semana 5 — `pytest`, CI/CD & Engenharia DevSecOps
+
+#### 31. Validador de Política de Senhas (OWASP A07) & Testes Parametrizados com `pytest` (`Dia31_Pytest_Politica_Senhas`)
+* **Contexto (OWASP A07 & QA Automation com `pytest`):** Validação de complexidade de senhas usando Expressões Regulares (`re.search`) e introdução ao padrão de mercado **`pytest`** com **`@pytest.mark.parametrize`** e `assert` nativo.
+* **Implementação (`politica_senha.py` & `test_politica_senha.py`):** Função `validar_senha` verificando tamanho mínimo, dígitos, maiúsculas, minúsculas, caracteres especiais e ausência de espaços, validada por suíte parametrizada (**7/7 PASSED** em `0.12s`).
 
 ---
 
