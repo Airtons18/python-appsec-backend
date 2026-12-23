@@ -126,9 +126,12 @@ python-appsec-backend/
         ├── sentinel_soc.db
         └── sentinel_soc.log
 └── Semana5_Pytest_CICD_DevSecOps/
-    └── Dia31_Pytest_Politica_Senhas/
-        ├── politica_senha.py
-        └── test_politica_senha.py
+    ├── Dia31_Pytest_Politica_Senhas/
+    │   ├── politica_senha.py
+    │   └── test_politica_senha.py
+    └── Dia32_Anti_SSRF_OWASP_A10/
+        ├── validador_ssrf.py
+        └── test_validador_ssrf.py
 ```
 
 ---
@@ -268,6 +271,10 @@ python-appsec-backend/
 #### 31. Validador de Política de Senhas (OWASP A07) & Testes Parametrizados com `pytest` (`Dia31_Pytest_Politica_Senhas`)
 * **Contexto (OWASP A07 & QA Automation com `pytest`):** Validação de complexidade de senhas usando Expressões Regulares (`re.search`) e introdução ao padrão de mercado **`pytest`** com **`@pytest.mark.parametrize`** e `assert` nativo.
 * **Implementação (`politica_senha.py` & `test_politica_senha.py`):** Função `validar_senha` verificando tamanho mínimo, dígitos, maiúsculas, minúsculas, caracteres especiais e ausência de espaços, validada por suíte parametrizada (**7/7 PASSED** em `0.12s`).
+
+#### 32. Proteção Anti-SSRF (OWASP A10) com `urllib.parse` + `ipaddress` & `pytest` Multi-Parâmetro (`Dia32_Anti_SSRF_OWASP_A10`)
+* **Contexto (OWASP A10:2021 - Server-Side Request Forgery):** Bloqueio preventivo de URLs maliciosas enviadas pelo usuário antes de o back-end efetuar requisições externas, impedindo acesso indevido a `localhost`, serviços `.local`, redes privadas (`192.168.x.x`), loopback (`127.0.0.1`) e endpoint de metadados cloud (`169.254.169.254`).
+* **Implementação (`validador_ssrf.py` & `test_validador_ssrf.py`):** Função `validar_url_segura` utilizando `urllib.parse.urlparse` e `ipaddress.ip_address` (com `try/except ValueError` para domínios públicos e guard clauses), validada por suíte `pytest` combinando `@pytest.mark.parametrize` de 1 e 2 parâmetros (**10/10 PASSED** em `0.11s`).
 
 ---
 
