@@ -1,5 +1,7 @@
 # 🛡️ Python AppSec & Back-end Lab
 
+[![Python AppSec CI](https://github.com/Airtons18/python-appsec-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/Airtons18/python-appsec-backend/actions/workflows/ci.yml)
+
 Laboratório prático de **Engenharia de Software Back-end e Segurança de Aplicações (AppSec)** desenvolvido 100% em **Python puro** (sem dependências externas prontas de análise e sem código gerado por IA), com foco no domínio sólido de algoritmos, estruturas de dados, Programação Orientada a Objetos (POO), Bancos de Dados SQL e prevenção de vulnerabilidades.
 
 ---
@@ -14,6 +16,10 @@ Construir, módulo a módulo, ferramentas reais de **Monitoramento de Segurança
 
 ```text
 python-appsec-backend/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                  # Dia 33 — Pipeline CI/CD GitHub Actions
+├── requirements.txt                # Dia 33 — Dependências do projeto
 ├── README.md
 ├── Semana1_Python_Seguranca/
 │   ├── Dia1_Forca_Bruta/
@@ -275,6 +281,10 @@ python-appsec-backend/
 #### 32. Proteção Anti-SSRF (OWASP A10) com `urllib.parse` + `ipaddress` & `pytest` Multi-Parâmetro (`Dia32_Anti_SSRF_OWASP_A10`)
 * **Contexto (OWASP A10:2021 - Server-Side Request Forgery):** Bloqueio preventivo de URLs maliciosas enviadas pelo usuário antes de o back-end efetuar requisições externas, impedindo acesso indevido a `localhost`, serviços `.local`, redes privadas (`192.168.x.x`), loopback (`127.0.0.1`) e endpoint de metadados cloud (`169.254.169.254`).
 * **Implementação (`validador_ssrf.py` & `test_validador_ssrf.py`):** Função `validar_url_segura` utilizando `urllib.parse.urlparse` e `ipaddress.ip_address` (com `try/except ValueError` para domínios públicos e guard clauses), validada por suíte `pytest` combinando `@pytest.mark.parametrize` de 1 e 2 parâmetros (**10/10 PASSED** em `0.11s`).
+
+#### 33. Pipeline CI/CD Automatizado no GitHub Actions & Gestão de Dependências (`.github/workflows/ci.yml` & `requirements.txt`)
+* **Contexto (DevSecOps & Integração Contínua — CI/CD):** Automação da execução da suíte `pytest` em servidor Linux (`ubuntu-latest`) na nuvem do GitHub a cada `push` ou `pull_request`, impedindo regressões silenciosas antes de alterações irem para a branch principal.
+* **Implementação (`.github/workflows/ci.yml` & `requirements.txt`):** Workflow YAML configurado com `actions/checkout@v4`, `actions/setup-python@v5` (Python `3.12`), instalação automática de dependências via `requirements.txt`, execução automatizada de `pytest -v Semana5_Pytest_CICD_DevSecOps` e selo (*badge*) de status CI no topo do repositório.
 
 ---
 
